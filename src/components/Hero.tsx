@@ -14,7 +14,7 @@ export function Hero() {
           className="hero__copy"
           initial="hidden"
           animate="visible"
-          transition={{ staggerChildren: 0.1, delayChildren: 0.3 }}
+          transition={{ staggerChildren: 0.06, delayChildren: 0.05 }}
         >
           <motion.p className="hero__kicker" variants={rise}>
             {profile.location}
@@ -65,9 +65,9 @@ export function Hero() {
 
         <motion.div
           className="hero__portrait-system"
-          initial={{ opacity: 0, scale: 0.88 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.45 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
         >
           <div className="portrait-frame">
             <img

@@ -16,25 +16,18 @@ export function ExperienceOrbit() {
         {profile.experience.map((entry, index) => (
           <motion.li
             key={`${entry.organization}-${entry.period}`}
-            initial={{ opacity: 0, x: index % 2 === 0 ? -28 : 28 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.55, delay: index * 0.08 }}
           >
-            <span className="orbit-timeline__node" aria-hidden="true">
-              <i />
-            </span>
             <article className="orbit-card">
-              <div className="orbit-card__meta">
-                <span>EXPERIENCE {String(index + 1).padStart(2, "0")}</span>
-                {entry.active ? <em>Current</em> : <span>Previous</span>}
+              <p className="orbit-card__period">{entry.period}</p>
+              <div className="orbit-card__body">
+                <h3>{entry.organization}</h3>
+                <p className="orbit-card__place">{entry.location}</p>
               </div>
-              <h3>{entry.organization}</h3>
-              <p>
-                {entry.period}
-                <span aria-hidden="true"> · </span>
-                {entry.location}
-              </p>
+              {entry.active ? <em className="orbit-card__status">Current</em> : null}
             </article>
           </motion.li>
         ))}

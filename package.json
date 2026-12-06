@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "The source for Midya Rahmani's space-themed personal profile.",
-  "type": "module",
+  "type": "commonjs",
   "scripts": {
     "dev": "vite --configLoader runner",
     "build": "tsc -b && vite build --configLoader runner",
@@ -21,7 +21,6 @@
   ],
   "author": "Midya Rahmani",
   "license": "UNLICENSED",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/mrahmani-hash/midya-test-website/issues"
   },
@@ -30,6 +29,8 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
     "motion": "^13.1.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

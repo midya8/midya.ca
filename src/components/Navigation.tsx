@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
   { href: "#about", label: "About" },
@@ -11,11 +11,12 @@ const links = [
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("about");
+  const [active, setActive] = useState("");
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = links
-      .map(({ href }) => document.querySelector<HTMLElement>(href))
+    const sections = ["#top", ...links.map(({ href }) => href)]
+      .map((href) => document.querySelector<HTMLElement>(href))
       .filter((section): section is HTMLElement => Boolean(section));
 
     const observer = new IntersectionObserver(
@@ -32,6 +33,17 @@ export function Navigation() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [open]);
+
   return (
     <header className="site-header">
       <a className="brand" href="#top" aria-label="Midya Rahmani, home">
@@ -39,6 +51,7 @@ export function Navigation() {
       </a>
 
       <button
+        ref={toggleRef}
         className="nav-toggle"
         type="button"
         aria-expanded={open}
