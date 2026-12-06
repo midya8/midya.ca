@@ -34,7 +34,7 @@ export function GitHubProjects() {
         number="03"
         eyebrow="Personal projects"
         title="Things I've built"
-        description="Tested tools for AI quality, agent debugging, prompt security and incident response, plus a language model built from scratch and a live website for a real organization. All of the code is public."
+        description="Tested tools for AI quality, agent debugging, prompt security and incident response, plus a language model built from scratch. All of the code is public."
       />
 
       <ul className="project-grid">

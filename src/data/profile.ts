@@ -128,19 +128,6 @@ export const profile = {
       ],
     },
     {
-      name: "kurdistansociology.com",
-      repo: "kurdistansociology-website",
-      summary:
-        "Live website for the Kurdistan International Sociological Association, in English and two Kurdish dialects, one of them written right to left.",
-      shows:
-        "Delivering for a real organization: built, deployed and live on its own domain.",
-      tags: ["Next.js", "Three languages", "Live site"],
-      links: [
-        { label: "Live site", href: "https://kurdistansociology.com" },
-        { label: "Code", href: "https://github.com/midya8/kurdistansociology-website" },
-      ],
-    },
-    {
       name: "ScratchGPT",
       repo: "scratchgpt",
       summary:
