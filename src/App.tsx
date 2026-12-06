@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { MotionConfig, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { EducationPlanets } from "./components/EducationPlanets";
@@ -11,28 +11,7 @@ import { InterestsSignals } from "./components/InterestsSignals";
 import { Navigation } from "./components/Navigation";
 
 function App() {
-  const reduceMotion = useReducedMotion();
-  const [galaxyReady, setGalaxyReady] = useState(false);
-  const [bootComplete, setBootComplete] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  const handleGalaxyReady = useCallback(() => setGalaxyReady(true), []);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      setBootComplete(true);
-      return;
-    }
-
-    const maximumWait = window.setTimeout(() => setBootComplete(true), 4200);
-    if (!galaxyReady) return () => window.clearTimeout(maximumWait);
-
-    const reveal = window.setTimeout(() => setBootComplete(true), 650);
-    return () => {
-      window.clearTimeout(maximumWait);
-      window.clearTimeout(reveal);
-    };
-  }, [galaxyReady, reduceMotion]);
 
   useEffect(() => {
     let scheduled = false;
@@ -60,7 +39,7 @@ function App() {
         Skip to content
       </a>
 
-      <GalaxyBackground onReady={handleGalaxyReady} />
+      <GalaxyBackground />
       <div className="space-scrim" aria-hidden="true" />
       <div className="space-grid" aria-hidden="true" />
       <div className="space-noise" aria-hidden="true" />
@@ -70,21 +49,6 @@ function App() {
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
-
-      <div
-        className={`boot-screen${bootComplete ? " is-complete" : ""}`}
-        aria-hidden="true"
-      >
-        <div className="boot-screen__mark">
-          <span>M</span>
-          <i />
-        </div>
-        <p>LOADING PERSONAL PROFILE</p>
-        <div className="boot-screen__bar">
-          <span className={galaxyReady ? "is-ready" : ""} />
-        </div>
-        <small>{galaxyReady ? "READY" : "PREPARING EXPERIENCE"}</small>
-      </div>
 
       <Navigation />
       <main id="main">

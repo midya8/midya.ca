@@ -125,32 +125,21 @@ def draw_spiral_galaxy(
     image.alpha_composite(layer)
 
 
-def draw_planet(image: Image.Image, center: tuple[int, int], radius: int) -> None:
-    planet = Image.new("RGBA", image.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(planet)
+def draw_portrait(image: Image.Image, center: tuple[int, int], radius: int) -> None:
+    photo = Image.open(PUBLIC / "midya-photo.webp").convert("RGBA")
+    photo = photo.resize((radius * 2, radius * 2), Image.Resampling.LANCZOS)
+    mask = Image.new("L", photo.size, 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, radius * 2 - 1, radius * 2 - 1), fill=255)
     cx, cy = center
-
-    draw.ellipse(
-        (cx - radius * 1.7, cy - radius * 0.34, cx + radius * 1.7, cy + radius * 0.34),
-        outline=(*CYAN, 90),
-        width=3,
+    add_glow(image, center, radius + 36, CYAN, 70)
+    image.paste(photo, (cx - radius, cy - radius), mask)
+    ring = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse(
+        (cx - radius - 6, cy - radius - 6, cx + radius + 6, cy + radius + 6),
+        outline=(*CYAN, 230),
+        width=4,
     )
-    draw.ellipse(
-        (cx - radius, cy - radius, cx + radius, cy + radius),
-        fill=(32, 43, 96, 255),
-        outline=(*VIOLET, 160),
-        width=2,
-    )
-    draw.ellipse(
-        (
-            cx - radius * 0.55,
-            cy - radius * 0.65,
-            cx + radius * 0.2,
-            cy + radius * 0.05,
-        ),
-        fill=(*BLUE, 60),
-    )
-    image.alpha_composite(planet)
+    image.alpha_composite(ring)
 
 
 def make_og_image() -> Image.Image:
@@ -174,7 +163,6 @@ def make_og_image() -> Image.Image:
     add_glow(image, (1060, 500), 250, BLUE, 42)
     draw_star_field(ImageDraw.Draw(image), width, height, 310, seed=431)
     draw_spiral_galaxy(image, (940, 290), 310, 1500, seed=771)
-    draw_planet(image, (995, 410), 54)
 
     overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
     overlay_draw = ImageDraw.Draw(overlay)
@@ -187,6 +175,7 @@ def make_og_image() -> Image.Image:
     overlay_draw.line((92, 90, 235, 90), fill=(*CYAN, 150), width=3)
     overlay_draw.line((92, 96, 170, 96), fill=(*VIOLET, 110), width=1)
     image.alpha_composite(overlay)
+    draw_portrait(image, (900, 315), 165)
 
     display_path = ensure_display_font()
     ui_path = SYSTEM_UI if SYSTEM_UI.exists() else display_path
@@ -198,7 +187,7 @@ def make_og_image() -> Image.Image:
 
     draw.text((94, 130), "MIDYA", font=display, fill=INK)
     draw.text((94, 215), "RAHMANI", font=display, fill=INK)
-    draw.text((98, 320), "PERSONAL PROFILE", font=display_small, fill=CYAN)
+    draw.text((98, 320), "TECHNOLOGY · AI", font=display_small, fill=CYAN)
     draw.text((99, 374), "Toronto, Ontario · Canada", font=ui, fill=(*INK, 210))
     draw.text(
         (99, 426),

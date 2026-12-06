@@ -166,97 +166,6 @@ img {
   will-change: transform;
 }
 
-.boot-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 16px;
-  padding: 24px;
-  background: #020309;
-  transition:
-    opacity 700ms ease,
-    visibility 700ms ease;
-}
-
-.boot-screen.is-complete {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.boot-screen__mark {
-  position: relative;
-  width: 74px;
-  height: 74px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(109, 231, 255, 0.3);
-  border-radius: 50%;
-}
-
-.boot-screen__mark::before,
-.boot-screen__mark i {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border: 1px dashed rgba(162, 125, 255, 0.36);
-  border-radius: 50%;
-  animation: orbit-spin 9s linear infinite;
-}
-
-.boot-screen__mark i {
-  inset: 9px;
-  border-style: solid;
-  border-color: transparent var(--cyan);
-  animation-duration: 3.4s;
-  animation-direction: reverse;
-}
-
-.boot-screen__mark span {
-  font: 700 1.25rem "JetBrains Mono", monospace;
-  color: var(--cyan);
-  text-shadow: 0 0 22px rgba(109, 231, 255, 0.7);
-}
-
-.boot-screen p,
-.boot-screen small {
-  margin: 0;
-  font: 600 0.64rem "JetBrains Mono", monospace;
-  color: var(--muted);
-  letter-spacing: 0.22em;
-}
-
-.boot-screen small {
-  color: var(--dim);
-  font-size: 0.55rem;
-}
-
-.boot-screen__bar {
-  width: min(280px, 70vw);
-  height: 2px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.boot-screen__bar span {
-  display: block;
-  width: 42%;
-  height: 100%;
-  background: var(--cyan);
-  transform: translateX(-100%);
-  animation: boot-scan 1.3s ease-in-out infinite;
-}
-
-.boot-screen__bar span.is-ready {
-  width: 100%;
-  transform: none;
-  animation: none;
-  transition: width 350ms ease;
-}
-
 .site-header {
   position: fixed;
   top: max(18px, env(safe-area-inset-top));
@@ -1525,16 +1434,6 @@ main {
   }
 }
 
-@keyframes boot-scan {
-  0% {
-    transform: translateX(-110%);
-  }
-  55%,
-  100% {
-    transform: translateX(340%);
-  }
-}
-
 @media (max-width: 900px) {
   .hero__content {
     grid-template-columns: 1fr;
@@ -1710,10 +1609,6 @@ main {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  .boot-screen {
-    display: none;
   }
 }
 

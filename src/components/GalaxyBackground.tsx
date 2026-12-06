@@ -5,10 +5,6 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
-type GalaxyBackgroundProps = {
-  onReady: () => void;
-};
-
 type QualityProfile = {
   dpr: number;
   stars: number;
@@ -492,14 +488,9 @@ function disposeObject(object: THREE.Object3D): void {
   });
 }
 
-export function GalaxyBackground({ onReady }: GalaxyBackgroundProps) {
+export function GalaxyBackground() {
   const mountRef = useRef<HTMLDivElement>(null);
-  const onReadyRef = useRef(onReady);
   const [fallback, setFallback] = useState(false);
-
-  useEffect(() => {
-    onReadyRef.current = onReady;
-  }, [onReady]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -529,7 +520,6 @@ export function GalaxyBackground({ onReady }: GalaxyBackgroundProps) {
       });
     } catch {
       setFallback(true);
-      onReadyRef.current();
       return;
     }
 
@@ -741,7 +731,6 @@ export function GalaxyBackground({ onReady }: GalaxyBackgroundProps) {
 
     handleScroll();
     render(2.4);
-    onReadyRef.current();
     if (!reduceMotion) {
       animationFrame = window.requestAnimationFrame(animate);
     }

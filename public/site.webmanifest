@@ -1,7 +1,7 @@
 {
-  "name": "Midya Rahmani — Personal Profile",
+  "name": "Midya Rahmani | Technology, AI & Automation",
   "short_name": "Midya.ca",
-  "description": "Midya Rahmani's personal profile.",
+  "description": "Toronto technology professional at Adaptavist, previously CIBC. Builds practical, tested AI tools for LLM evaluation, agent debugging and prompt security.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#020309",
@@ -14,7 +14,7 @@
     },
     {
       "src": "/midya-photo.webp",
-      "sizes": "2048x2048",
+      "sizes": "680x680",
       "type": "image/webp",
       "purpose": "any"
     }
