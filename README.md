@@ -30,6 +30,13 @@ nebula haze are all generated at runtime.
 React 19, TypeScript, Vite, Three.js and Motion. Deployed as a static build on
 DigitalOcean App Platform (see [`.do/app.yaml`](.do/app.yaml)).
 
+Public ZipCrate for Jira pages live at [`/zipcrate`](https://midya.ca/zipcrate),
+[`/zipcrate/support`](https://midya.ca/zipcrate/support) and
+[`/zipcrate/security`](https://midya.ca/zipcrate/security). The production build
+writes an `index.html` shell into each of those folders so DigitalOcean can
+serve the routes directly. The App Platform catchall still points at
+`index.html` for client-side paths.
+
 ## Run locally
 
 Requires Node 22 or newer.

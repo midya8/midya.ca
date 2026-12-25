@@ -6,7 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "dev": "vite --configLoader runner",
-    "build": "tsc -b && vite build --configLoader runner",
+    "build": "tsc -b && vite build --configLoader runner && node scripts/copy-zipcrate-html.mjs",
     "preview": "vite preview --configLoader runner",
     "typecheck": "tsc -b --pretty false"
   },
