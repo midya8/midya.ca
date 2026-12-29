@@ -3,6 +3,7 @@
 .env.*
 node_modules/
 dist/
+dist-ssr/
 _site/
 *.tsbuildinfo
 .fonts-cache/
