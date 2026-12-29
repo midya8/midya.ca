@@ -1,70 +1,22 @@
-import {
-  securityPolicy,
-  supportPolicy,
-  zipcrate,
-  zipcrateRoutes,
-  type PolicyDocument,
-} from "../data/zipcrate";
-import { PolicyBody } from "./PolicyBody";
-import { ZipCrateLayout } from "./ZipCrateLayout";
+import { getZipCratePage, zipcrate, zipcrateRoutes } from "../data/zipcrate";
+import docsMarkdown from "../content/zipcrate/docs.md?raw";
+import eulaMarkdown from "../content/zipcrate/eula.md?raw";
+import privacyMarkdown from "../content/zipcrate/privacy.md?raw";
+import securityMarkdown from "../content/zipcrate/security.md?raw";
+import supportMarkdown from "../content/zipcrate/support.md?raw";
+import { DocPage } from "./DocPage";
+import { LandingPage } from "./LandingPage";
 import { normalizePath } from "./paths";
+import { ZipCrateLayout } from "./ZipCrateLayout";
 import "./zipcrate.css";
 
-function HubPage() {
-  return (
-    <ZipCrateLayout
-      path={zipcrateRoutes.hub}
-      title={`${zipcrate.name} | ${zipcrate.provider}`}
-      description={zipcrate.description}
-    >
-      <article className="zipcrate-hero glass-panel">
-        <p className="zipcrate-kicker">{zipcrate.provider}</p>
-        <h1>{zipcrate.name}</h1>
-        <p className="zipcrate-lede">{zipcrate.description}</p>
-        <p className="zipcrate-contact">
-          Support:{" "}
-          <a href={`mailto:${zipcrate.supportEmail}`}>{zipcrate.supportEmail}</a>
-        </p>
-        <div className="zipcrate-actions">
-          <a className="button button--primary" href={zipcrateRoutes.support}>
-            Support Policy
-          </a>
-          <a className="button button--ghost" href={zipcrateRoutes.security}>
-            Security Policy
-          </a>
-        </div>
-      </article>
-    </ZipCrateLayout>
-  );
-}
-
-function PolicyPage({ policy }: { policy: PolicyDocument }) {
-  return (
-    <ZipCrateLayout
-      path={policy.path}
-      title={policy.title}
-      description={policy.description}
-    >
-      <article className="zipcrate-article glass-panel">
-        <p className="zipcrate-kicker">{zipcrate.provider}</p>
-        <h1>{policy.title}</h1>
-        <p className="zipcrate-effective">
-          Effective date: {zipcrate.effectiveDate}
-        </p>
-        <PolicyBody blocks={policy.blocks} />
-        <nav className="zipcrate-article-nav" aria-label="Related ZipCrate pages">
-          <a href={zipcrateRoutes.hub}>ZipCrate overview</a>
-          {policy.path === zipcrateRoutes.support ? (
-            <a href={zipcrateRoutes.security}>Security Policy</a>
-          ) : (
-            <a href={zipcrateRoutes.support}>Support Policy</a>
-          )}
-          <a href="/">midya.ca</a>
-        </nav>
-      </article>
-    </ZipCrateLayout>
-  );
-}
+const documents: Record<string, string> = {
+  [zipcrateRoutes.docs]: docsMarkdown,
+  [zipcrateRoutes.privacy]: privacyMarkdown,
+  [zipcrateRoutes.eula]: eulaMarkdown,
+  [zipcrateRoutes.support]: supportMarkdown,
+  [zipcrateRoutes.security]: securityMarkdown,
+};
 
 function NotFoundPage({ path }: { path: string }) {
   return (
@@ -73,19 +25,18 @@ function NotFoundPage({ path }: { path: string }) {
       title={`Page not found | ${zipcrate.name}`}
       description="This ZipCrate page does not exist."
     >
-      <article className="zipcrate-hero glass-panel">
-        <p className="zipcrate-kicker">{zipcrate.name}</p>
+      <article className="zc-doc">
         <h1>Page not found</h1>
-        <p className="zipcrate-lede">
+        <p>
           That ZipCrate address is not a published page. Use the links below for
-          the overview, support policy, or security policy.
+          the overview, documentation, support, or security pages.
         </p>
-        <div className="zipcrate-actions">
-          <a className="button button--primary" href={zipcrateRoutes.hub}>
+        <div className="zc-actions">
+          <a className="zc-button zc-button--primary" href={zipcrateRoutes.hub}>
             ZipCrate overview
           </a>
-          <a className="button button--ghost" href="/">
-            midya.ca
+          <a className="zc-button zc-button--ghost" href={zipcrateRoutes.docs}>
+            Documentation
           </a>
         </div>
       </article>
@@ -95,13 +46,32 @@ function NotFoundPage({ path }: { path: string }) {
 
 export function ZipCrateApp({ path }: { path: string }) {
   const current = normalizePath(path);
+  const page = getZipCratePage(current);
 
-  if (current === zipcrateRoutes.hub) return <HubPage />;
-  if (current === zipcrateRoutes.support) {
-    return <PolicyPage policy={supportPolicy} />;
+  if (current === zipcrateRoutes.hub && page) {
+    return (
+      <ZipCrateLayout
+        path={page.path}
+        title={page.title}
+        description={page.description}
+      >
+        <LandingPage />
+      </ZipCrateLayout>
+    );
   }
-  if (current === zipcrateRoutes.security) {
-    return <PolicyPage policy={securityPolicy} />;
+
+  const markdown = documents[current];
+  if (page && markdown) {
+    return (
+      <ZipCrateLayout
+        path={page.path}
+        title={page.title}
+        description={page.description}
+      >
+        <DocPage path={page.path} markdown={markdown} />
+      </ZipCrateLayout>
+    );
   }
+
   return <NotFoundPage path={current} />;
 }

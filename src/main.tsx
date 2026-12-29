@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { isZipCratePath } from "./zipcrate/paths";
 import { ZipCrateApp } from "./zipcrate/ZipCrateApp";
@@ -14,9 +14,20 @@ if (!root) {
 }
 
 const path = window.location.pathname;
+const zipcrate = isZipCratePath(path);
 
-createRoot(root).render(
+if (zipcrate) {
+  document.documentElement.classList.add("zipcrate-site");
+}
+
+const tree = (
   <StrictMode>
-    {isZipCratePath(path) ? <ZipCrateApp path={path} /> : <App />}
-  </StrictMode>,
+    {zipcrate ? <ZipCrateApp path={path} /> : <App />}
+  </StrictMode>
 );
+
+if (zipcrate && root.hasChildNodes()) {
+  hydrateRoot(root, tree);
+} else {
+  createRoot(root).render(tree);
+}

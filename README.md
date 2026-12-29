@@ -31,11 +31,15 @@ React 19, TypeScript, Vite, Three.js and Motion. Deployed as a static build on
 DigitalOcean App Platform (see [`.do/app.yaml`](.do/app.yaml)).
 
 Public ZipCrate for Jira pages live at [`/zipcrate`](https://midya.ca/zipcrate),
+[`/zipcrate/docs`](https://midya.ca/zipcrate/docs),
+[`/zipcrate/privacy`](https://midya.ca/zipcrate/privacy),
+[`/zipcrate/eula`](https://midya.ca/zipcrate/eula),
 [`/zipcrate/support`](https://midya.ca/zipcrate/support) and
 [`/zipcrate/security`](https://midya.ca/zipcrate/security). The production build
-writes an `index.html` shell into each of those folders so DigitalOcean can
-serve the routes directly. The App Platform catchall still points at
-`index.html` for client-side paths.
+prerenders each of those routes, including page-specific title, description,
+canonical URL and Open Graph tags, so a direct load or refresh serves the right
+HTML. The App Platform catchall still points at `index.html` for other
+client-side paths.
 
 ## Run locally
 
